@@ -818,6 +818,7 @@ class _FriendsDetailsScreenState extends State<FriendsDetailsScreen> {
                                     MainAxisAlignment.spaceEvenly,
                                     children: [
                                       TouchRippleEffect(
+                                        onTap: () {}, // package null-checks onTap in a delayed callback
                                         borderRadius: BorderRadius.circular(
                                             SizeConfig.blockWidth * 2.5),
                                         rippleColor: Colors.white60,
@@ -957,6 +958,7 @@ class _FriendsDetailsScreenState extends State<FriendsDetailsScreen> {
                                 ]
                                 else...[
                                   TouchRippleEffect(
+                                    onTap: () {}, // package null-checks onTap in a delayed callback
                                     borderRadius: BorderRadius.circular(
                                         SizeConfig.blockWidth * 2.5),
                                     rippleColor: Colors.white60,

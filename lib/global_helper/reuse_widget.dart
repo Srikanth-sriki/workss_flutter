@@ -359,6 +359,7 @@ Widget _buildButtonContent({
   return SizedBox(
     height: height ?? SizeConfig.blockHeight * 6.5,
     child: TouchRippleEffect(
+      onTap: () {}, // package null-checks onTap in a delayed callback
       borderRadius: BorderRadius.circular(SizeConfig.blockWidth * 2.5),
       rippleColor: Colors.white60,
       child: InkWell(
@@ -493,6 +494,7 @@ Widget customIconButton(
     width: width ?? double.infinity,
     height: height ?? SizeConfig.blockHeight * 6.5,
     child: TouchRippleEffect(
+      onTap: () {}, // package null-checks onTap in a delayed callback
       borderRadius: BorderRadius.circular(SizeConfig.blockWidth * 2),
       rippleColor: Colors.white60,
       child: InkWell(
@@ -804,6 +806,7 @@ Widget buildProfessionalCard(
   final heroTag = 'pro_${itemID}';
   //final String _heroTag =  'proHero_${image}_${name.hashCode}_${location.hashCode}';
   return TouchRippleEffect(
+    onTap: () {}, // package null-checks onTap in a delayed callback
     borderRadius: BorderRadius.circular(SizeConfig.blockWidth * 3.5),
     rippleColor: Colors.white60,
     child: InkWell(

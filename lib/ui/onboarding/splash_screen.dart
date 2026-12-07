@@ -305,7 +305,6 @@ import '../../components/colors.dart';
 import '../../components/local_constant.dart';
 import '../../components/size_config.dart';
 import '../../global_helper/reuse_widget.dart';
-import '../../helper/network_helper.dart';
 import '../../main.dart';
 import '../../models/app_version_modal.dart';
 import '../onboarding/language_selection.dart';
@@ -319,8 +318,7 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  StreamSubscription? _networkSubscription;
-  bool _isWaitingForNetwork = false;
+  Timer? _timeoutTimer;
   bool _hasHandledVersion = false;
 
   @override
@@ -331,43 +329,20 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   void dispose() {
-    _networkSubscription?.cancel();
+    _timeoutTimer?.cancel();
     super.dispose();
   }
 
   void _startBlocFlow() {
     context.read<LoginBloc>().add(AppVersionCheck());
-  }
-
-  /// Listen for network restoration and retry API call
-  void _setupNetworkRetry() {
-    if (_isWaitingForNetwork) return; // Already listening
-
-    _isWaitingForNetwork = true;
-    _networkSubscription?.cancel();
-
-    _networkSubscription = NetworkHelper.connectivityStream.listen(
-      (connectivityResults) async {
-        // Debounce: Wait a bit before checking
-        await Future.delayed(const Duration(milliseconds: 500));
-
-        // Check if we actually have internet
-        final hasInternet = await NetworkHelper.hasInternetConnection();
-
-        if (hasInternet &&
-            _isWaitingForNetwork &&
-            mounted &&
-            !_hasHandledVersion) {
-          debugPrint("Network restored, retrying AppVersionCheck...");
-          _isWaitingForNetwork = false;
-          // Retry the API call
-          context.read<LoginBloc>().add(AppVersionCheck());
-        }
-      },
-      onError: (error) {
-        debugPrint("Network stream error in splash: $error");
-      },
-    );
+    // Safety net so the splash never waits forever on the version check.
+    _timeoutTimer = Timer(const Duration(seconds: 10), () {
+      if (mounted && !_hasHandledVersion) {
+        debugPrint("AppVersionCheck timed out, continuing...");
+        _hasHandledVersion = true;
+        _initializeApp();
+      }
+    });
   }
 
   void _handleVersionLogic(List<AppVersion> versions) async {
@@ -381,6 +356,8 @@ class _SplashScreenState extends State<SplashScreen> {
     await Future.delayed(const Duration(seconds: 4));
     // _initializeApp();
 
+    if (!mounted) return;
+
     if (platformVersion.forceUpdate == true) {
       Navigator.pushReplacementNamed(context, '/force-update');
     } else if (platformVersion.maintainanceMode == true) {
@@ -393,6 +370,7 @@ class _SplashScreenState extends State<SplashScreen> {
   Future<void> _initializeApp() async {
     bool? newUser =
         await StorageService.getBool(LocalConstant.initialLanguage) ?? false;
+    if (!mounted) return;
 
     if (newUser == true) {
       Navigator.of(context).pushReplacement(
@@ -432,30 +410,17 @@ class _SplashScreenState extends State<SplashScreen> {
             // Mark as handled to prevent multiple calls
             if (!_hasHandledVersion) {
               _hasHandledVersion = true;
-              _networkSubscription?.cancel();
+              _timeoutTimer?.cancel();
               _handleVersionLogic(state.appVersion);
             }
           } else if (state is AppVersionFailed) {
-            // Check if it's a network error
-            final isNetworkError =
-                NetworkHelper.isNetworkError(state.message) ||
-                    state.message.toLowerCase().contains('internet') ||
-                    state.message.toLowerCase().contains('network') ||
-                    state.message.toLowerCase().contains('connection');
-
-            if (isNetworkError && !_hasHandledVersion) {
-              debugPrint(
-                  "Network error detected in splash, waiting for connection...");
-              // Set up listener to retry when network is restored
-              _setupNetworkRetry();
-              // Don't navigate away - wait for network to be restored
-            } else if (!_hasHandledVersion) {
-              // Non-network error - proceed after delay
-              Future.delayed(const Duration(seconds: 4), () {
-                if (mounted && !_hasHandledVersion) {
-                  _hasHandledVersion = true;
-                  _initializeApp();
-                }
+            // Never block the splash on a failed version check; the network
+            // overlay handles offline state.
+            if (!_hasHandledVersion) {
+              _hasHandledVersion = true;
+              _timeoutTimer?.cancel();
+              Future.delayed(const Duration(seconds: 2), () {
+                if (mounted) _initializeApp();
               });
             }
           }

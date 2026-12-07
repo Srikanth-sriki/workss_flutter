@@ -42,6 +42,7 @@ import '../../global_helper/reuse_widget.dart';
   @override
   Widget build(BuildContext context) {
     return TouchRippleEffect(
+      onTap: () {}, // package null-checks onTap in a delayed callback
       borderRadius: BorderRadius.circular(SizeConfig.blockWidth * 3.5),
       rippleColor: Colors.white60,
       child: InkWell(

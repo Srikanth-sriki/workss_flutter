@@ -262,6 +262,7 @@ Widget friendSearchDetailsCards({
               width: SizeConfig.blockWidth * buttonWidth,
               height: SizeConfig.blockHeight * 5.6,
               child: TouchRippleEffect(
+                onTap: () {}, // package null-checks onTap in a delayed callback
                 borderRadius: BorderRadius.circular(SizeConfig.blockWidth * 2),
                 rippleColor: Colors.white60,
                 child: InkWell(

@@ -18,8 +18,8 @@ class LoginDao {
     };
 
     final response = await http.post(Uri.parse(url),
-        headers: Config.headers(), body: jsonEncode(body));
-    customLog("Response Status Code : ${response}");
+        headers: Config.headers(), body: jsonEncode(body)).timeout(const Duration(seconds: 20));
+    customLog("Response Status Code : ${response.statusCode} ${response.body}");
 
     return response;
   }
@@ -32,7 +32,7 @@ class LoginDao {
       Uri.parse(url),
       headers: Config.headers(),
       body: jsonEncode(body),
-    );
+    ).timeout(const Duration(seconds: 20));
 
     customLog("Response Status Code : ${response.statusCode}");
 

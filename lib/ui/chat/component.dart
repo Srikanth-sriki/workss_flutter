@@ -415,6 +415,7 @@ Widget chartMemberCardViewSearchCards(
     required bool admin,
     required String message}) {
   return TouchRippleEffect(
+    onTap: () {}, // package null-checks onTap in a delayed callback
     borderRadius: BorderRadius.circular(SizeConfig.blockWidth * 3.5),
     rippleColor: COLORS.white.withOpacity(0.1),
     child: InkWell(
