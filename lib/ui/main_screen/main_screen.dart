@@ -86,8 +86,11 @@ class _MainScreenState extends State<MainScreen> {
     });
 
     // create blocs + initial fetch
-    _friendsBlocForHome = FriendsBloc()
-      ..add(FetchFriendsAddListEvent(page: 1, pageSize: 10, keyWord: ''));
+    _friendsBlocForHome = FriendsBloc();
+    if (Config.showFriendsAndGroups) {
+      _friendsBlocForHome
+          .add(FetchFriendsAddListEvent(page: 1, pageSize: 10, keyWord: ''));
+    }
     _homeBloc = HomeBloc()
       ..add(FetchHomeScreenEvent(
         page: 1, pageSize: 10, keyWord: '',
@@ -96,8 +99,11 @@ class _MainScreenState extends State<MainScreen> {
         knownLanguages: [], experienceLevel: '',
       ));
 
-    _friendsBlocForPros = FriendsBloc()
-      ..add(FetchFriendsAddListEvent(page: 1, pageSize: 10, keyWord: ''));
+    _friendsBlocForPros = FriendsBloc();
+    if (Config.showFriendsAndGroups) {
+      _friendsBlocForPros
+          .add(FetchFriendsAddListEvent(page: 1, pageSize: 10, keyWord: ''));
+    }
     _professionalBloc = ProfessionalBloc()
       ..add(ProfessionalListEvent(
         page: 1, pageSize: 10, keyWord: '',
@@ -106,8 +112,11 @@ class _MainScreenState extends State<MainScreen> {
         knownLanguages: [],
       ));
 
-    _friendsBlocForChat = FriendsBloc()
-      ..add(FetchFriendsListEvent(page: 1, pageSize: 10, keyWord: ''));
+    _friendsBlocForChat = FriendsBloc();
+    if (Config.showFriendsAndGroups) {
+      _friendsBlocForChat
+          .add(FetchFriendsListEvent(page: 1, pageSize: 10, keyWord: ''));
+    }
     _chartBloc = ChartBloc();
 
     // we reuse one ProfileBloc instance for Profile tab (created here)

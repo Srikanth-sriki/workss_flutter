@@ -243,7 +243,10 @@ class _ChatMainScreenState extends State<ChatMainScreen>
     if ((_hasLoadedOnce || background) && !_bgLoading) {
       setState(() => _bgLoading = true);
     }
-    friendsBloc.add(FetchFriendsListEvent(page: 1, pageSize: 10, keyWord: ''));
+    if (Config.showFriendsAndGroups) {
+      friendsBloc
+          .add(FetchFriendsListEvent(page: 1, pageSize: 10, keyWord: ''));
+    }
     chartBloc.add(const ChartListEvent());
     chartBloc.add(const RequestedChartListEvent());
   }
@@ -251,15 +254,21 @@ class _ChatMainScreenState extends State<ChatMainScreen>
   // ========== FILTER ==========
 
   List<ChatList> _applyFilter() {
+    // Group chats are hidden while Config.showFriendsAndGroups is false.
+    final all = Config.showFriendsAndGroups
+        ? _allChats
+        : _allChats.where((c) => c.isGroup != true).toList();
     switch (_selectedTab) {
       case 'Chat':
-        return _allChats.where((c) => c.isGroup == false).toList();
+        return all.where((c) => c.isGroup == false).toList();
       case 'Groups':
-        return _allChats.where((c) => c.isGroup == true).toList();
+        return Config.showFriendsAndGroups
+            ? all.where((c) => c.isGroup == true).toList()
+            : all;
       case 'Requests':
-        return _requests;
+        return Config.showFriendsAndGroups ? _requests : all;
       default:
-        return _allChats;
+        return all;
     }
   }
 
@@ -538,7 +547,8 @@ class _ChatMainScreenState extends State<ChatMainScreen>
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           // FRIENDS STRIP
-                          if (_friends.isNotEmpty) ...[
+                          if (Config.showFriendsAndGroups &&
+                              _friends.isNotEmpty) ...[
                             SizedBox(height: SizeConfig.blockHeight),
                             Padding(
                               padding: EdgeInsets.symmetric(
@@ -608,9 +618,11 @@ class _ChatMainScreenState extends State<ChatMainScreen>
                                   SizedBox(width: SizeConfig.blockWidth * 2),
                                   _tab('Chat'),
                                   SizedBox(width: SizeConfig.blockWidth * 2),
-                                  _tab('Groups'),
-                                  SizedBox(width: SizeConfig.blockWidth * 2),
-                                  _tab('Requests'),
+                                  if (Config.showFriendsAndGroups) ...[
+                                    _tab('Groups'),
+                                    SizedBox(width: SizeConfig.blockWidth * 2),
+                                    _tab('Requests'),
+                                  ],
                                 ],
                               ),
                             ),
@@ -709,7 +721,8 @@ class _ChatMainScreenState extends State<ChatMainScreen>
                   ),
                 ),
 
-              // FAB
+              // FAB (add friend)
+              if (Config.showFriendsAndGroups)
               Positioned(
                 bottom: SizeConfig.blockHeight * 2.5,
                 right: SizeConfig.blockHeight * 4,
@@ -912,7 +925,7 @@ class _ChatMainScreenState extends State<ChatMainScreen>
       context,
       'Chat Options',
       [
-        if (_friendCount != 0)
+        if (Config.showFriendsAndGroups && _friendCount != 0)
           BottomSheetItem(
             title: '${'Friends'.tr()}($_friendCount)',
             onTap: () {
@@ -920,6 +933,7 @@ class _ChatMainScreenState extends State<ChatMainScreen>
               _openFriendsViewAll();
             },
           ),
+        if (Config.showFriendsAndGroups)
         BottomSheetItem(
           title: 'Create new group',
           onTap: () {
@@ -980,6 +994,7 @@ class _ChatMainScreenState extends State<ChatMainScreen>
             );
           },
         ),
+        if (Config.showFriendsAndGroups)
         BottomSheetItem(
           title: 'Add Friends',
           onTap: () {

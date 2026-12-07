@@ -274,7 +274,7 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
               children: [
                 languageTile(const Locale('en', 'US'), 'English', 'A'),
                 languageTile(const Locale('kn', 'IN'), 'ಕನ್ನಡ', 'ಕ'),
-                languageTile(const Locale('hi', 'IN'), 'हिंदी', 'हिं'),
+                languageTile(const Locale('hi', 'IN'), 'हिंदी', 'हिं',enabled: false),
                 languageTile(const Locale('ta', 'IN'), 'தமிழ்', 'த',enabled: false),
                 languageTile(const Locale('te', 'IN'), 'తెలుగు', 'తె',enabled: false),
                 // languageTile(const Locale('gu', 'IN'), 'ગુજરાતી', 'ગુ'),

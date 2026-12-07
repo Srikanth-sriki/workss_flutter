@@ -180,6 +180,7 @@ class _ProfessionalsScreenState extends State<ProfessionalsScreen>
   }
 
   void _fetchFriendList() {
+    if (!Config.showFriendsAndGroups) return;
     friendsBloc.add(
       FetchFriendsAddListEvent(page: 1, pageSize: 10, keyWord: ''),
     );
@@ -818,7 +819,8 @@ class _ProfessionalsScreenState extends State<ProfessionalsScreen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if ((index == 3 || index == 15 || index == 30 || index == 50) &&
+          if (Config.showFriendsAndGroups &&
+              (index == 3 || index == 15 || index == 30 || index == 50) &&
               searchFriendLists.isNotEmpty &&
               Config.profileCompleted) ...[
             SizedBox(height: SizeConfig.blockHeight),

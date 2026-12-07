@@ -475,22 +475,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           ),
                         );
                       }),
-                      _buildListItem('assets/images/profile/verify.png',
-                          'KYC Verification', () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => MultiBlocProvider(
-                              providers: [
-                                BlocProvider(
-                                    create: (context) => PostWorkBloc())
-                              ],
-                              child: KYCVerificationScreen(
-                                  isVerified: profileFetch.kycStatus!),
-                            ),
-                          ),
-                        );
-                      }),
+                      // _buildListItem('assets/images/profile/verify.png',
+                      //     'KYC Verification', () {
+                      //   Navigator.push(
+                      //     context,
+                      //     MaterialPageRoute(
+                      //       builder: (context) => MultiBlocProvider(
+                      //         providers: [
+                      //           BlocProvider(
+                      //               create: (context) => PostWorkBloc())
+                      //         ],
+                      //         child: KYCVerificationScreen(
+                      //             isVerified: profileFetch.kycStatus!),
+                      //       ),
+                      //     ),
+                      //   );
+                      // }),
                       _buildListItem('assets/images/profile/posted_work.png',
                           'Posted Works', () {
                         Navigator.push(

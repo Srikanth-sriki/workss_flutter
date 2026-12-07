@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:touch_ripple_effect/touch_ripple_effect.dart';
 import 'package:works_app/bloc/friends/friends_bloc.dart';
+import 'package:works_app/components/config.dart';
 import 'package:works_app/components/colors.dart';
 import 'package:works_app/components/size_config.dart';
 import 'package:works_app/global_helper/report_post.dart';
@@ -817,6 +818,7 @@ class _FriendsDetailsScreenState extends State<FriendsDetailsScreen> {
                                     mainAxisAlignment:
                                     MainAxisAlignment.spaceEvenly,
                                     children: [
+                                      if (Config.showFriendsAndGroups)
                                       TouchRippleEffect(
                                         onTap: () {}, // package null-checks onTap in a delayed callback
                                         borderRadius: BorderRadius.circular(
@@ -957,6 +959,7 @@ class _FriendsDetailsScreenState extends State<FriendsDetailsScreen> {
                                   SizedBox(height: SizeConfig.blockHeight * 2),
                                 ]
                                 else...[
+                                  if (Config.showFriendsAndGroups)
                                   TouchRippleEffect(
                                     onTap: () {}, // package null-checks onTap in a delayed callback
                                     borderRadius: BorderRadius.circular(
@@ -1112,7 +1115,7 @@ class _FriendsDetailsScreenState extends State<FriendsDetailsScreen> {
                               ],
                             ),
                           ),
-                          if(friendList.isNotEmpty)
+                          if(Config.showFriendsAndGroups && friendList.isNotEmpty)
                           Padding(
                             padding: EdgeInsets.symmetric(
                               horizontal: SizeConfig.blockWidth * 5,
@@ -1162,6 +1165,7 @@ class _FriendsDetailsScreenState extends State<FriendsDetailsScreen> {
                             ),
                           ),
 
+                          if (Config.showFriendsAndGroups)
                           ListView.builder(
                               shrinkWrap: true,
                               physics: const NeverScrollableScrollPhysics(),

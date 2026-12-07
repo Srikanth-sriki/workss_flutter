@@ -17,6 +17,9 @@ class Config {
   static String accessToken = '';
   static String id = '';
   static bool profileCompleted = false;
+  // Set to true to show Friends & Groups features again.
+  static bool showFriendsAndGroups = false;
+
   static String phoneNumber = "";
   static String languageSelected = "";
   static String introUploaded = "";
