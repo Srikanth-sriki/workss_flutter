@@ -254,10 +254,29 @@ class _MyAppState extends State<MyApp> {
         navigatorKey: navigatorKey,
         builder: (context, child) {
           SizeConfig().init(context);
+          // The Android activity is edge-to-edge (targetSdk 35 +
+          // enableEdgeToEdge()), so keep every screen clear of the system
+          // navigation bar. Ignored while the keyboard is open (viewInsets
+          // already include the nav bar then).
+          final mq = MediaQuery.of(context);
+          final navBarInset = (mq.viewPadding.bottom - mq.viewInsets.bottom)
+              .clamp(0.0, double.infinity);
           return NetworkConnectivityOverlay(
             child: MediaQuery(
-              data: MediaQuery.of(context).copyWith(textScaleFactor: 1.0),
-              child: child!,
+              data: mq.copyWith(
+                textScaleFactor: 1.0,
+                // bottom inset is handled by the Padding below, so inner
+                // SafeAreas must not add it a second time
+                padding: mq.padding.copyWith(bottom: 0),
+                viewPadding: mq.viewPadding.copyWith(bottom: 0),
+              ),
+              child: ColoredBox(
+                color: Colors.white,
+                child: Padding(
+                  padding: EdgeInsets.only(bottom: navBarInset),
+                  child: child!,
+                ),
+              ),
             ),
           );
         },

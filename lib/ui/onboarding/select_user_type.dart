@@ -9,6 +9,7 @@ import '../../components/colors.dart';
 import '../../components/size_config.dart';
 import '../../global_helper/reuse_widget.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'verification_banners.dart';
 
 class SelectUserType extends StatefulWidget {
   const SelectUserType({
@@ -115,6 +116,16 @@ class _SelectUserTypeState extends State<SelectUserType> {
                 ),
               ],
             ),
+            // Identity-verification banners (design only, no API yet).
+            // Shown once a user type is selected.
+            // if (selectedUserType != '') ...[
+            //   SizedBox(height: SizeConfig.blockHeight * 1.5),
+            //   VerifyIdentityBanner(onGetVerified: () {}),
+            //   SizedBox(height: SizeConfig.blockHeight * 1.5),
+            //   VerifyIdentityFailedBanner(onTryAgain: () {}),
+            //   SizedBox(height: SizeConfig.blockHeight * 1.5),
+            //   const VerifyIdentitySuccessBanner(),
+            // ],
             const Spacer(),
             customButton(
               text: 'continue'.tr(),

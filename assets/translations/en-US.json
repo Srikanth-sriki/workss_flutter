@@ -410,6 +410,12 @@
   "Create an Account": "Create an Account",
   "Register now to unlock full access and personalized features.": "Register now to unlock full access and personalized features.",
   "REGISTER NOW":"REGISTER NOW",
-  "Requests": "Requests"
+  "Requests": "Requests",
+  "Verify your identity to build trust.": "Verify your identity to build trust.",
+  "Get verified": "Get verified",
+  "We couldn't verify your identity.": "We couldn't verify your identity.",
+  "Please check your details and try again.": "Please check your details and try again.",
+  "Try again": "Try again",
+  "Your identity is verified successfully!": "Your identity is verified successfully!"
 
 }
