@@ -139,7 +139,8 @@ class InitialRegisterBloc
           cityId: event.cityId,
         localityId: event.localityId,
         profCategoryId: event.profCategoryId,
-        chargeTypeId: event.chargeTypeId
+        chargeTypeId: event.chargeTypeId,
+        negotiable: event.negotiable,
       );
 
       Map<String, dynamic> jsonDecoded = jsonDecode(response.body);

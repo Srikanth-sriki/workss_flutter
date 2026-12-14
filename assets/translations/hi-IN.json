@@ -437,8 +437,13 @@
   "Create an Account": "खाता बनाएं",
   "Register now to unlock full access and personalized features.": "पूर्ण पहुंच और व्यक्तिगत सुविधाओं को अनलॉक करने के लिए अभी पंजीकरण करें।",
   "REGISTER NOW": "अभी पंजीकरण करें",
-  "Requests": "अनुरोध"
+  "Requests": "अनुरोध",
+  "Verify your identity to build trust.": "अपनी पहचान सत्यापित करें और भरोसा बनाएं।",
+  "Get verified": "सत्यापित करें",
+  "We couldn't verify your identity.": "हम आपकी पहचान सत्यापित नहीं कर सके।",
+  "Please check your details and try again.": "कृपया अपना विवरण जांचें और पुनः प्रयास करें।",
+  "Try again": "पुनः प्रयास करें",
+  "Your identity is verified successfully!": "आपकी पहचान सफलतापूर्वक सत्यापित हो गई है!",
+  "Negotiable?": "मोलभाव योग्य?",
+  "Price is flexible, let's discuss your budget.": "कीमत लचीली है, आइए आपके बजट पर चर्चा करें।"
 }
-
-
-

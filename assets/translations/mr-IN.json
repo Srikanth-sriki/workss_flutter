@@ -164,5 +164,13 @@
   "Age": "वय",
   "Please enter your age": "कृपया तुमची वय प्रविष्ट करा",
   "Please enter a pincode": "कृपया एक पिनकोड प्रविष्ट करा",
-  "Works Viewed, Interest Showed": "काम पाहिले, रस दाखविला"
+  "Works Viewed, Interest Showed": "काम पाहिले, रस दाखविला",
+  "Verify your identity to build trust.": "विश्वास निर्माण करण्यासाठी तुमची ओळख सत्यापित करा.",
+  "Get verified": "सत्यापित करा",
+  "We couldn't verify your identity.": "आम्ही तुमची ओळख सत्यापित करू शकलो नाही.",
+  "Please check your details and try again.": "कृपया तुमचा तपशील तपासा आणि पुन्हा प्रयत्न करा.",
+  "Try again": "पुन्हा प्रयत्न करा",
+  "Your identity is verified successfully!": "तुमची ओळख यशस्वीरित्या सत्यापित झाली आहे!",
+  "Negotiable?": "वाटाघाटी करता येईल का?",
+  "Price is flexible, let's discuss your budget.": "किंमत लवचिक आहे, चला तुमच्या बजेटबद्दल चर्चा करूया."
 }

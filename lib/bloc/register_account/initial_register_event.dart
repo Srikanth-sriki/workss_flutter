@@ -45,6 +45,7 @@ class RegisterAccountEvent extends InitialRegisterEvent {
   dynamic age;
   dynamic cityId;
   dynamic chargeTypeId;
+  bool negotiable;
   dynamic profCategoryId;
   dynamic localityId;
 
@@ -69,7 +70,8 @@ class RegisterAccountEvent extends InitialRegisterEvent {
       required this.localityId,
         required this.cityId,
         required this.profCategoryId,
-        required this.chargeTypeId
+        required this.chargeTypeId,
+        this.negotiable = false,
       });
 
   @override
@@ -90,7 +92,7 @@ class RegisterAccountEvent extends InitialRegisterEvent {
         userLongitude,
         userLongitude,
         workImages,
-        age,cityId,localityId,profCategoryId,chargeTypeId
+        age,cityId,localityId,profCategoryId,chargeTypeId,negotiable
       ];
 }
 

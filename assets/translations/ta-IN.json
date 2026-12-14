@@ -438,5 +438,13 @@
   "Create an Account": "ஒரு கணக்கை உருவாக்கவும்",
   "Register now to unlock full access and personalized features.": "முழு அணுகலும் தனிப்பயன் அம்சங்களையும் திறக்க இப்போது பதிவு செய்யவும்.",
   "REGISTER NOW": "இப்போது பதிவு செய்யவும்",
-  "Requests": "கோரிக்கைகள்"
+  "Requests": "கோரிக்கைகள்",
+  "Verify your identity to build trust.": "நம்பிக்கையை உருவாக்க உங்கள் அடையாளத்தைச் சரிபார்க்கவும்.",
+  "Get verified": "சரிபார்க்கவும்",
+  "We couldn't verify your identity.": "உங்கள் அடையாளத்தைச் சரிபார்க்க முடியவில்லை.",
+  "Please check your details and try again.": "உங்கள் விவரங்களைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",
+  "Try again": "மீண்டும் முயற்சிக்கவும்",
+  "Your identity is verified successfully!": "உங்கள் அடையாளம் வெற்றிகரமாகச் சரிபார்க்கப்பட்டது!",
+  "Negotiable?": "பேரம் பேசலாமா?",
+  "Price is flexible, let's discuss your budget.": "விலை நெகிழ்வானது, உங்கள் பட்ஜெட்டைப் பற்றி பேசலாம்."
 }

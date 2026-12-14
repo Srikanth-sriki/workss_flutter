@@ -399,5 +399,13 @@
   "Create an Account": "ఖాతా సృష్టించండి",
   "Register now to unlock full access and personalized features.": "పూర్తి ప్రాప్యత మరియు వ్యక్తిగతీకరించిన లక్షణాలను అన్‌లాక్ చేయడానికి ఇప్పుడు నమోదు చేసుకోండి.",
   "REGISTER NOW": "ఇప్పుడు నమోదు చేయండి",
-  "Requests": "అభ్యర్థనలు"
+  "Requests": "అభ్యర్థనలు",
+  "Verify your identity to build trust.": "నమ్మకాన్ని పెంచడానికి మీ గుర్తింపును ధృవీకరించండి.",
+  "Get verified": "ధృవీకరించండి",
+  "We couldn't verify your identity.": "మేము మీ గుర్తింపును ధృవీకరించలేకపోయాము.",
+  "Please check your details and try again.": "దయచేసి మీ వివరాలను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.",
+  "Try again": "మళ్లీ ప్రయత్నించండి",
+  "Your identity is verified successfully!": "మీ గుర్తింపు విజయవంతంగా ధృవీకరించబడింది!",
+  "Negotiable?": "బేరమాడవచ్చా?",
+  "Price is flexible, let's discuss your budget.": "ధర సరళంగా ఉంది, మీ బడ్జెట్ గురించి మాట్లాడుకుందాం."
 }

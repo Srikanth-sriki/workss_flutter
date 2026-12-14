@@ -105,6 +105,7 @@ class _RegisterFormState extends State<RegisterForm> {
   bool professionalSelected = false;
   bool experienceSelected = false;
   bool chargesSelected = false;
+  bool isNegotiable = false;
   bool ageSelected = false;
   bool languageSelected = false;
   bool bioSelected = false;
@@ -186,6 +187,7 @@ class _RegisterFormState extends State<RegisterForm> {
           userLongitude: longitude ?? '0.0',
           userLatitude: longitude ?? '0.0',
           chargeTypeId: _selectedChargeId,
+          negotiable: widget.userType == 'jobs' ? isNegotiable : false,
           profCategoryId:_selectedProfessionId ,
           localityId: null,
           cityId: _selectedWorkCityId
@@ -851,9 +853,64 @@ class _RegisterFormState extends State<RegisterForm> {
                               ),
                             ),
                           ),
+                          SizedBox(height: SizeConfig.blockHeight * 0.5),
+                          InkWell(
+                            onTap: () =>
+                                setState(() => isNegotiable = !isNegotiable),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                SizedBox(
+                                  width: SizeConfig.blockWidth * 6,
+                                  height: SizeConfig.blockWidth * 6,
+                                  child: Checkbox(
+                                    side: BorderSide(
+                                        color: COLORS.neutralDarkOne,
+                                        width: SizeConfig.blockWidth * 0.3),
+                                    checkColor: COLORS.white,
+                                    activeColor: COLORS.primary,
+                                    materialTapTargetSize:
+                                        MaterialTapTargetSize.shrinkWrap,
+                                    visualDensity: VisualDensity.compact,
+                                    value: isNegotiable,
+                                    onChanged: (v) => setState(
+                                        () => isNegotiable = v ?? false),
+                                  ),
+                                ),
+                                SizedBox(width: SizeConfig.blockWidth * 2),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        'Negotiable?'.tr(),
+                                        style: TextStyle(
+                                          color: COLORS.neutralDark,
+                                          fontSize: SizeConfig.blockWidth * 4,
+                                          fontWeight: FontWeight.w400,
+                                          fontFamily: "Poppins",
+                                        ),
+                                      ),
+                                      Text(
+                                        "Price is flexible, let's discuss your budget."
+                                            .tr(),
+                                        style: TextStyle(
+                                          color: COLORS.neutralDarkOne,
+                                          fontSize: SizeConfig.blockWidth * 3.25,
+                                          fontWeight: FontWeight.w400,
+                                          fontFamily: "Poppins",
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
                         ],
                         if (widget.userType == 'jobs') ...[
-                          SizedBox(height: SizeConfig.blockHeight * 0.5),
+                          SizedBox(height: SizeConfig.blockHeight * 2),
                           // buildGenderSelection(
                           //   groupValue: _selectedGender,
                           //   onChanged: (value) {
@@ -872,8 +929,8 @@ class _RegisterFormState extends State<RegisterForm> {
                                   }),
                               groupValue: _selectedGender,
                               title: 'select_gender'.tr(),
-                              color: COLORS.neutralDarkOne,
-                              fontWeight: FontWeight.w400),
+                              color: COLORS.neutralDark,
+                              fontWeight: FontWeight.w500),
                         ],
                         if (widget.userType == 'jobs') ...[
                           SizedBox(height: SizeConfig.blockHeight),

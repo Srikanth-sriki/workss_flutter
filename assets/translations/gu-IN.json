@@ -164,8 +164,13 @@
   "Age": "ઉમર",
   "Please enter your age": "કૃપા કરીને તમારું વય દાખલ કરો",
   "Please enter a pincode": "કૃપા કરીને પિનકોડ દાખલ કરો",
-  "Works Viewed, Interest Showed": "કામ જોવામાં આવ્યું, રસ દર્શાવવામાં આવ્યો"
+  "Works Viewed, Interest Showed": "કામ જોવામાં આવ્યું, રસ દર્શાવવામાં આવ્યો",
+  "Verify your identity to build trust.": "વિશ્વાસ બનાવવા માટે તમારી ઓળખ ચકાસો.",
+  "Get verified": "ચકાસો",
+  "We couldn't verify your identity.": "અમે તમારી ઓળખ ચકાસી શક્યા નથી.",
+  "Please check your details and try again.": "કૃપા કરીને તમારી વિગતો તપાસો અને ફરી પ્રયાસ કરો.",
+  "Try again": "ફરી પ્રયાસ કરો",
+  "Your identity is verified successfully!": "તમારી ઓળખ સફળતાપૂર્વક ચકાસાઈ ગઈ છે!",
+  "Negotiable?": "ભાવતાલ થઈ શકે?",
+  "Price is flexible, let's discuss your budget.": "કિંમત લવચીક છે, ચાલો તમારા બજેટ વિશે ચર્ચા કરીએ."
 }
-
-
-

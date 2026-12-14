@@ -400,5 +400,13 @@
   "Create an Account": "ഒരു അക്കൗണ്ട് സൃഷ്ടിക്കുക",
   "Register now to unlock full access and personalized features.": "പൂർണ്ണ ആക്സസും വ്യക്തിഗത സവിശേഷതകളും അൺലോക്ക് ചെയ്യാൻ ഇപ്പോൾ രജിസ്റ്റർ ചെയ്യുക.",
   "REGISTER NOW": "ഇപ്പോൾ രജിസ്റ്റർ ചെയ്യുക",
-  "Requests": "അഭ്യർത്ഥനകൾ"
+  "Requests": "അഭ്യർത്ഥനകൾ",
+  "Verify your identity to build trust.": "വിശ്വാസം വളർത്താൻ നിങ്ങളുടെ ഐഡന്റിറ്റി പരിശോധിക്കുക.",
+  "Get verified": "പരിശോധിക്കുക",
+  "We couldn't verify your identity.": "നിങ്ങളുടെ ഐഡന്റിറ്റി പരിശോധിക്കാൻ കഴിഞ്ഞില്ല.",
+  "Please check your details and try again.": "ദയവായി നിങ്ങളുടെ വിവരങ്ങൾ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.",
+  "Try again": "വീണ്ടും ശ്രമിക്കുക",
+  "Your identity is verified successfully!": "നിങ്ങളുടെ ഐഡന്റിറ്റി വിജയകരമായി പരിശോധിച്ചു!",
+  "Negotiable?": "വിലപേശാമോ?",
+  "Price is flexible, let's discuss your budget.": "വില വഴക്കമുള്ളതാണ്, നിങ്ങളുടെ ബജറ്റിനെക്കുറിച്ച് സംസാരിക്കാം."
 }
