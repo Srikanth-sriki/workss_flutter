@@ -146,7 +146,8 @@ class IconAction extends StatelessWidget {
 
 Widget registerTextCard(
     {required String text,
-    required String image,
+    String image = '',
+    IconData? icon,
     Color? color,
     double? textFontSize = 3.4,
     double? imageSize = 3.8,
@@ -159,12 +160,16 @@ Widget registerTextCard(
       crossAxisAlignment: CrossAxisAlignment.center,
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
-        Image.asset(
-          image,
-          width: SizeConfig.blockWidth * imageSize!,
-          height: SizeConfig.blockWidth * imageSize!,
-          color: color,
-        ),
+        if (icon != null)
+          Icon(icon,
+              size: SizeConfig.blockWidth * imageSize!, color: color)
+        else
+          Image.asset(
+            image,
+            width: SizeConfig.blockWidth * imageSize!,
+            height: SizeConfig.blockWidth * imageSize!,
+            color: color,
+          ),
         SizedBox(width: SizeConfig.blockWidth * 2),
         Flexible(
           child: Text(

@@ -453,11 +453,11 @@ class _RegisterFormState extends State<RegisterForm> {
                         _buildTextField(
                             label: 'Name',
                             controller: _enterName,
-                            hintText: "Enter your name".tr(),
+                            hintText: "Enter individual / enterprise / company name".tr(),
                             validator: (value) {
                               if (value == null || value.isEmpty) {
                                 setState(() => nameError = true);
-                                return 'Please enter your name'.tr();
+                                return 'Please enter individual / enterprise / company name'.tr();
                               }
                               setState(() => nameError = false);
                               return null;
@@ -475,7 +475,7 @@ class _RegisterFormState extends State<RegisterForm> {
                                 });
                               }
                             },
-                            title: 'name'.tr(),
+                            title: 'name_entity'.tr(),
                             color: nameSelected
                                 ? COLORS.neutralDarkOne
                                 : COLORS.neutralDark,

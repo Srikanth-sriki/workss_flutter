@@ -182,5 +182,8 @@
   "Diploma": "डिप्लोमा",
   "Graduate (UG)": "पदवीधर (UG)",
   "Post Graduate (PG)": "पदव्युत्तर (PG)",
-  "Negotiable": "वाटाघाटी करता येईल"
+  "Negotiable": "वाटाघाटी करता येईल",
+  "name_entity": "व्यक्ती / उद्योग / कंपनीचे नाव",
+  "Enter individual / enterprise / company name": "व्यक्ती / उद्योग / कंपनीचे नाव प्रविष्ट करा",
+  "Please enter individual / enterprise / company name": "कृपया व्यक्ती / उद्योग / कंपनीचे नाव प्रविष्ट करा"
 }

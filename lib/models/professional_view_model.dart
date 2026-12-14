@@ -49,6 +49,7 @@ class Professional {
   String? charges;
   String? chargeType;
   bool negotiable;
+  String? qualification;
   String? userLatitude;
   String? userLongitude;
   bool? isVerified;
@@ -82,6 +83,7 @@ class Professional {
     this.charges,
     this.chargeType,
     this.negotiable = false,
+    this.qualification,
     this.userLatitude,
     this.userLongitude,
     this.isVerified,
@@ -119,6 +121,7 @@ class Professional {
     charges: json["charges"]??"",
     chargeType: json["charge_type"]??"",
     negotiable: json["negotiable"] == true,
+    qualification: json["qualification"]?.toString(),
     userLatitude: json["userLatitude"]??"",
     userLongitude: json["userLongitude"]??"",
     isVerified: json["is_verified"],
@@ -163,6 +166,7 @@ class Professional {
     "charges": charges,
     "charge_type": chargeType,
     "negotiable": negotiable,
+    "qualification": qualification,
     "userLatitude": userLatitude,
     "userLongitude": userLongitude,
     "is_verified": isVerified,

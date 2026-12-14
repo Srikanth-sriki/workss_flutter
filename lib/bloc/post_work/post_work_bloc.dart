@@ -82,7 +82,8 @@ class PostWorkBloc extends Bloc<PostWorkEvent, PostWorkState> {
           profCategoryId: event.profCategoryId,
           workPlaceId: event.workPlaceId,
           localityId: event.localityId,
-         cityId: event.cityId
+         cityId: event.cityId,
+         postedBy: event.postedBy
       );
 
       Map<String, dynamic> jsonDecoded = jsonDecode(response.body);

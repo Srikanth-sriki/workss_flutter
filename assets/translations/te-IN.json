@@ -417,5 +417,8 @@
   "Diploma": "డిప్లొమా",
   "Graduate (UG)": "డిగ్రీ (UG)",
   "Post Graduate (PG)": "పోస్ట్ గ్రాడ్యుయేట్ (PG)",
-  "Negotiable": "బేరమాడవచ్చు"
+  "Negotiable": "బేరమాడవచ్చు",
+  "name_entity": "వ్యక్తి / సంస్థ / కంపెనీ పేరు",
+  "Enter individual / enterprise / company name": "వ్యక్తి / సంస్థ / కంపెనీ పేరును నమోదు చేయండి",
+  "Please enter individual / enterprise / company name": "దయచేసి వ్యక్తి / సంస్థ / కంపెనీ పేరును నమోదు చేయండి"
 }

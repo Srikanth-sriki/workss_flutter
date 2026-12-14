@@ -40,6 +40,7 @@ class CreatePostWorkEvent extends PostWorkEvent {
   String workPlaceId;
   String localityId;
   String cityId;
+  String postedBy;
 
   CreatePostWorkEvent({
     required this.requiredProfession,
@@ -59,7 +60,8 @@ class CreatePostWorkEvent extends PostWorkEvent {
     required this.profCategoryId,
     required this.workPlaceId,
     required this.localityId,
-    required this.cityId
+    required this.cityId,
+    required this.postedBy,
   });
 
   @override
@@ -74,7 +76,7 @@ class CreatePostWorkEvent extends PostWorkEvent {
         isProfessionalCanCall,
         latitude,
         longitude,
-        description,city,pincode,locality,profCategoryId,workPlaceId,localityId,cityId
+        description,city,pincode,locality,profCategoryId,workPlaceId,localityId,cityId,postedBy
       ];
 }
 

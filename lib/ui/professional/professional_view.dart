@@ -1,3 +1,4 @@
+import '../../global_helper/qualification.dart';
 import '../../global_helper/negotiable_tag.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
@@ -532,6 +533,15 @@ class _ProfessionalViewScreenState extends State<ProfessionalViewScreen> {
                                 image: 'assets/images/home/work_select.png',
                                 color: COLORS.primary,
                                 textColor: COLORS.neutralDark),
+                            if ((professional.qualification ?? '')
+                                .trim()
+                                .isNotEmpty)
+                              registerTextCard(
+                                  text: qualificationLabel(
+                                      professional.qualification!),
+                                  icon: Icons.school_outlined,
+                                  color: COLORS.primary,
+                                  textColor: COLORS.neutralDark),
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               crossAxisAlignment: CrossAxisAlignment.center,

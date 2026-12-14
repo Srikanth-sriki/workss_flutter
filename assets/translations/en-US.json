@@ -428,5 +428,8 @@
   "Diploma": "Diploma",
   "Graduate (UG)": "Graduate (UG)",
   "Post Graduate (PG)": "Post Graduate (PG)",
-  "Negotiable": "Negotiable"
+  "Negotiable": "Negotiable",
+  "name_entity": "Individual / Enterprise / Company Name",
+  "Enter individual / enterprise / company name": "Enter individual / enterprise / company name",
+  "Please enter individual / enterprise / company name": "Please enter individual / enterprise / company name"
 }

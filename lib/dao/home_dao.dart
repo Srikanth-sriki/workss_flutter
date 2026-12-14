@@ -69,6 +69,7 @@ class HomeDao {
     required String profCategoryId,
     required String localityId,
     required String cityId,
+    required String postedBy,
   }) async {
     var url = '${Config.url}/user/work/post';
 
@@ -91,6 +92,7 @@ class HomeDao {
       "work_place_id": workPlaceId,
       "locality_id":localityId,
       "city_id":cityId,
+      "posted_by": postedBy,
       // "cityDetail": null,
       // "localityDetail": null,
       // "professionalSubCategory": null,

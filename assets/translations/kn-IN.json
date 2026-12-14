@@ -458,5 +458,8 @@
   "Diploma": "ಡಿಪ್ಲೊಮಾ",
   "Graduate (UG)": "ಪದವಿ (UG)",
   "Post Graduate (PG)": "ಸ್ನಾತಕೋತ್ತರ ಪದವಿ (PG)",
-  "Negotiable": "ಚೌಕಾಸಿ ಮಾಡಬಹುದು"
+  "Negotiable": "ಚೌಕಾಸಿ ಮಾಡಬಹುದು",
+  "name_entity": "ವ್ಯಕ್ತಿ / ಉದ್ಯಮ / ಕಂಪನಿಯ ಹೆಸರು",
+  "Enter individual / enterprise / company name": "ವ್ಯಕ್ತಿ / ಉದ್ಯಮ / ಕಂಪನಿಯ ಹೆಸರನ್ನು ನಮೂದಿಸಿ",
+  "Please enter individual / enterprise / company name": "ದಯವಿಟ್ಟು ವ್ಯಕ್ತಿ / ಉದ್ಯಮ / ಕಂಪನಿಯ ಹೆಸರನ್ನು ನಮೂದಿಸಿ"
 }

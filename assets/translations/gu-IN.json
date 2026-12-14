@@ -182,5 +182,8 @@
   "Diploma": "ડિપ્લોમા",
   "Graduate (UG)": "સ્નાતક (UG)",
   "Post Graduate (PG)": "અનુસ્નાતક (PG)",
-  "Negotiable": "ભાવતાલ થઈ શકે"
+  "Negotiable": "ભાવતાલ થઈ શકે",
+  "name_entity": "વ્યક્તિ / સાહસ / કંપનીનું નામ",
+  "Enter individual / enterprise / company name": "વ્યક્તિ / સાહસ / કંપનીનું નામ દાખલ કરો",
+  "Please enter individual / enterprise / company name": "કૃપા કરીને વ્યક્તિ / સાહસ / કંપનીનું નામ દાખલ કરો"
 }

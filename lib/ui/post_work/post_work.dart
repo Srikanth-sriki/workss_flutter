@@ -42,6 +42,9 @@ class _PostWorkScreenState extends State<PostWorkScreen> {
   final controller = MultiSelectController<Language>();
   final TextEditingController bioController = TextEditingController();
   final TextEditingController addressController = TextEditingController();
+  // "Posted by" - defaults to the profile name, but the user can change it.
+  final TextEditingController postedByController = TextEditingController();
+  bool postedByError = false;
 
   String? _selectedWorkPlace;
   String? _selectedWorkPlaceId;
@@ -129,6 +132,11 @@ class _PostWorkScreenState extends State<PostWorkScreen> {
     postWorkBloc = BlocProvider.of<PostWorkBloc>(context);
     profileBloc = BlocProvider.of<ProfileBloc>(context);
     professionalBloc = BlocProvider.of<ProfessionalBloc>(context);
+    postedByController.text = Config.name;
+    if (Config.name.isEmpty) {
+      // name not loaded yet (e.g. just registered) - fetch it and prefill
+      profileBloc.add(const FetchProfileEvent());
+    }
     _fetchData();
   }
 
@@ -145,7 +153,13 @@ class _PostWorkScreenState extends State<PostWorkScreen> {
     //   });
     // } else
 
-    if (_experienceLevel == null) {
+    if (postedByController.text.trim().isEmpty) {
+      setState(() => postedByError = true);
+      showCustomSnackBar(
+        context: context,
+        message: 'Please enter individual / enterprise / company name'.tr(),
+      );
+    } else if (_experienceLevel == null) {
       showCustomSnackBar(
         context: context,
         message: "Please select experience level",
@@ -185,7 +199,8 @@ class _PostWorkScreenState extends State<PostWorkScreen> {
           workPlaceId: _selectedWorkPlaceId!,
           profCategoryId: _selectedProfessionId!,
           localityId: _selectedWorkLocalityId!,
-          cityId: _selectedWorkCityId!
+          cityId: _selectedWorkCityId!,
+          postedBy: postedByController.text.trim(),
       ));
     }
   }
@@ -214,6 +229,7 @@ class _PostWorkScreenState extends State<PostWorkScreen> {
   @override
   void dispose() {
     bioController.dispose();
+    postedByController.dispose();
     addressController.dispose();
     _selectedWorkPlace = '';
     _selectedProfession = '';
@@ -249,6 +265,7 @@ class _PostWorkScreenState extends State<PostWorkScreen> {
       buttonVisible = false;
       addressController.clear();
       bioController.clear();
+      postedByController.text = Config.name;
       controller.clearAll();
       addressSelected = 'Select work location';
     });
@@ -337,6 +354,17 @@ class _PostWorkScreenState extends State<PostWorkScreen> {
           body: SafeArea(
             child: MultiBlocListener(
               listeners: [
+                BlocListener<ProfileBloc, ProfileState>(
+                  listener: (context, state) {
+                    if (state is FetchProfileSuccess &&
+                        postedByController.text.trim().isEmpty) {
+                      final name = state.profileFetch.name ?? '';
+                      if (name.isNotEmpty) {
+                        setState(() => postedByController.text = name);
+                      }
+                    }
+                  },
+                ),
                 BlocListener<PostWorkBloc, PostWorkState>(
                   listener: (context, state) {
                     if (state is PostWorkLoading) {
@@ -459,6 +487,29 @@ class _PostWorkScreenState extends State<PostWorkScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        _buildTextField(
+                          label: 'Name',
+                          title: 'name_entity'.tr(),
+                          controller: postedByController,
+                          hintText:
+                              'Enter individual / enterprise / company name'.tr(),
+                          error: postedByError,
+                          onTap: null,
+                          onChanged: (value) {
+                            if (postedByError &&
+                                (value ?? '').trim().isNotEmpty) {
+                              setState(() => postedByError = false);
+                            }
+                            return null;
+                          },
+                          validator: (value) {
+                            if (value == null || value.trim().isEmpty) {
+                              return 'Please enter individual / enterprise / company name'
+                                  .tr();
+                            }
+                            return null;
+                          },
+                        ),
                         buildDropdownTwo(
                             label: 'Professional/Worker Required'.tr(),
                             hintText: 'Select Profession'.tr(),

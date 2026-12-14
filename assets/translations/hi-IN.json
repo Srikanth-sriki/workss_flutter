@@ -455,5 +455,8 @@
   "Diploma": "डिप्लोमा",
   "Graduate (UG)": "स्नातक (UG)",
   "Post Graduate (PG)": "स्नातकोत्तर (PG)",
-  "Negotiable": "मोलभाव योग्य"
+  "Negotiable": "मोलभाव योग्य",
+  "name_entity": "व्यक्ति / उद्यम / कंपनी का नाम",
+  "Enter individual / enterprise / company name": "व्यक्ति / उद्यम / कंपनी का नाम दर्ज करें",
+  "Please enter individual / enterprise / company name": "कृपया व्यक्ति / उद्यम / कंपनी का नाम दर्ज करें"
 }

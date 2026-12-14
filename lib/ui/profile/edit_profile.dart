@@ -564,11 +564,11 @@ class _EditProfileRegisterFormState extends State<EditProfileRegisterForm> {
                         buildTextField(
                             label: 'Name',
                             controller: _enterName,
-                            hintText: "Enter your name".tr(),
+                            hintText: "Enter individual / enterprise / company name".tr(),
                             validator: (value) {
                               if (value == null || value.isEmpty) {
                                 setState(() => nameError = true);
-                                return 'Please enter your name'.tr();
+                                return 'Please enter individual / enterprise / company name'.tr();
                               }
                               setState(() => nameError = false);
                               return null;
@@ -577,7 +577,7 @@ class _EditProfileRegisterFormState extends State<EditProfileRegisterForm> {
                             onChanged: (value) {
                               _validateForm();
                             },
-                            title: 'name'.tr(),color: COLORS.neutralDarkOne,fontWeight: FontWeight.w400),
+                            title: 'name_entity'.tr(),color: COLORS.neutralDarkOne,fontWeight: FontWeight.w400),
                         _buildMobileNumber(),
                         buildTextField(
                             label: 'Email Address',

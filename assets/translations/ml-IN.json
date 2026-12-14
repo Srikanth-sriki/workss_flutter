@@ -418,5 +418,8 @@
   "Diploma": "ഡിപ്ലോമ",
   "Graduate (UG)": "ബിരുദം (UG)",
   "Post Graduate (PG)": "ബിരുദാനന്തര ബിരുദം (PG)",
-  "Negotiable": "വിലപേശാം"
+  "Negotiable": "വിലപേശാം",
+  "name_entity": "വ്യക്തി / സ്ഥാപനം / കമ്പനി പേര്",
+  "Enter individual / enterprise / company name": "വ്യക്തി / സ്ഥാപനം / കമ്പനി പേര് നൽകുക",
+  "Please enter individual / enterprise / company name": "ദയവായി വ്യക്തി / സ്ഥാപനം / കമ്പനി പേര് നൽകുക"
 }

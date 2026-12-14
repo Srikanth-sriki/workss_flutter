@@ -456,5 +456,8 @@
   "Diploma": "டிப்ளமோ",
   "Graduate (UG)": "பட்டப்படிப்பு (UG)",
   "Post Graduate (PG)": "முதுகலை (PG)",
-  "Negotiable": "பேரம் பேசலாம்"
+  "Negotiable": "பேரம் பேசலாம்",
+  "name_entity": "தனிநபர் / நிறுவனம் / கம்பெனி பெயர்",
+  "Enter individual / enterprise / company name": "தனிநபர் / நிறுவனம் / கம்பெனி பெயரை உள்ளிடவும்",
+  "Please enter individual / enterprise / company name": "தயவுசெய்து தனிநபர் / நிறுவனம் / கம்பெனி பெயரை உள்ளிடவும்"
 }
