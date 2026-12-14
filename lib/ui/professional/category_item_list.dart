@@ -153,6 +153,7 @@ class _CategoryItemListState extends State<CategoryItemList> {
                 gender: professionalData.gender!,
                 price: professionalData.charges!,
                 paymentType: professionalData.chargeType!,
+                isNegotiable: professionalData.negotiable,
                 contacted: professionalData.isContacted != null,
                 saved: professionalData.isSaved != null,
                 experience: professionalData.experiencedYears!,

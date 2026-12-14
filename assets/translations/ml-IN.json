@@ -408,5 +408,15 @@
   "Try again": "വീണ്ടും ശ്രമിക്കുക",
   "Your identity is verified successfully!": "നിങ്ങളുടെ ഐഡന്റിറ്റി വിജയകരമായി പരിശോധിച്ചു!",
   "Negotiable?": "വിലപേശാമോ?",
-  "Price is flexible, let's discuss your budget.": "വില വഴക്കമുള്ളതാണ്, നിങ്ങളുടെ ബജറ്റിനെക്കുറിച്ച് സംസാരിക്കാം."
+  "Price is flexible, let's discuss your budget.": "വില വഴക്കമുള്ളതാണ്, നിങ്ങളുടെ ബജറ്റിനെക്കുറിച്ച് സംസാരിക്കാം.",
+  "Qualification": "വിദ്യാഭ്യാസ യോഗ്യത",
+  "Select your qualification": "നിങ്ങളുടെ യോഗ്യത തിരഞ്ഞെടുക്കുക",
+  "No Education": "വിദ്യാഭ്യാസമില്ല",
+  "Primary": "പ്രൈമറി",
+  "High School": "ഹൈസ്കൂൾ",
+  "PUC": "പിയുസി",
+  "Diploma": "ഡിപ്ലോമ",
+  "Graduate (UG)": "ബിരുദം (UG)",
+  "Post Graduate (PG)": "ബിരുദാനന്തര ബിരുദം (PG)",
+  "Negotiable": "വിലപേശാം"
 }

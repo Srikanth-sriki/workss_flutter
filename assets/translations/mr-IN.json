@@ -172,5 +172,15 @@
   "Try again": "पुन्हा प्रयत्न करा",
   "Your identity is verified successfully!": "तुमची ओळख यशस्वीरित्या सत्यापित झाली आहे!",
   "Negotiable?": "वाटाघाटी करता येईल का?",
-  "Price is flexible, let's discuss your budget.": "किंमत लवचिक आहे, चला तुमच्या बजेटबद्दल चर्चा करूया."
+  "Price is flexible, let's discuss your budget.": "किंमत लवचिक आहे, चला तुमच्या बजेटबद्दल चर्चा करूया.",
+  "Qualification": "शैक्षणिक पात्रता",
+  "Select your qualification": "तुमची पात्रता निवडा",
+  "No Education": "शिक्षण नाही",
+  "Primary": "प्राथमिक",
+  "High School": "माध्यमिक (हायस्कूल)",
+  "PUC": "पीयूसी",
+  "Diploma": "डिप्लोमा",
+  "Graduate (UG)": "पदवीधर (UG)",
+  "Post Graduate (PG)": "पदव्युत्तर (PG)",
+  "Negotiable": "वाटाघाटी करता येईल"
 }

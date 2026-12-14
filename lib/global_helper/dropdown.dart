@@ -13,6 +13,17 @@ class DropdownItemValue {
   final String id;
   final String label;
   DropdownItemValue({required this.id, required this.label});
+
+  // Compare by id so a rebuilt list of items still matches the dropdown's
+  // current value (otherwise DropdownButtonFormField asserts
+  // "exactly one item with value").
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DropdownItemValue && other.id == id);
+
+  @override
+  int get hashCode => id.hashCode;
 }
 
 
@@ -313,6 +324,7 @@ Widget buildDropdownTwo({
   bool? itemLoading = false,
   Color? color = COLORS.neutralDark,
   FontWeight? fontWeight = FontWeight.w500,
+  bool sortItems = true,
 }) {
   final TextEditingController textEditingController = TextEditingController();
   // List<DropdownItemValue> filteredItems = items;
@@ -320,9 +332,11 @@ Widget buildDropdownTwo({
   //   ..sort((a, b) => ascending
   //       ? a.label.toLowerCase().compareTo(b.label.toLowerCase())
   //       : b.label.toLowerCase().compareTo(a.label.toLowerCase()));
-  List<DropdownItemValue> filteredItems = [...items]
-    ..sort((a, b) =>
-         a.label.toLowerCase().compareTo(b.label.toLowerCase()));
+  List<DropdownItemValue> filteredItems = [...items];
+  if (sortItems) {
+    filteredItems.sort(
+        (a, b) => a.label.toLowerCase().compareTo(b.label.toLowerCase()));
+  }
 
 
 

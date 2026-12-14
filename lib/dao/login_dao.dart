@@ -146,6 +146,7 @@ class LoginDao {
         required dynamic profCategoryId,
         required dynamic localityId,
         bool negotiable = false,
+        String? qualification,
       }) async {
     var url = '${Config.url}/user/profile/register';
 
@@ -171,6 +172,7 @@ class LoginDao {
       "prof_category_id":profCategoryId,
       "charge_type_id":chargeTypeId,
       "negotiable": negotiable,
+      "qualification": qualification,
       // "locality_id":localityId
     };
     final response = await http.post(

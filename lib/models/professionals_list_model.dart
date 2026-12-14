@@ -23,6 +23,7 @@ class ProfessionalsPostedWork {
   List<String>? workImages;
   String? charges;
   String? chargeType;
+  bool negotiable;
   bool? isVerified;
   IsContacted?isSaved;
   IsContacted? isContacted;
@@ -45,6 +46,7 @@ class ProfessionalsPostedWork {
     this.workImages,
     this.charges,
     this.chargeType,
+    this.negotiable = false,
     this.isVerified,
     this.isSaved,
     this.isContacted,
@@ -72,6 +74,7 @@ class ProfessionalsPostedWork {
         : [],
     charges: json["charges"],
     chargeType: json["charge_type"],
+    negotiable: json["negotiable"] == true,
     isVerified: json["is_verified"],
     isSaved: json["isSaved"] != null
         ? IsContacted.fromJson(json["isSaved"])
@@ -107,6 +110,7 @@ class ProfessionalsPostedWork {
         : [],
     "charges": charges,
     "charge_type": chargeType,
+    "negotiable": negotiable,
     "is_verified": isVerified,
     "isSaved":isSaved,
     "isContacted": isContacted?.toJson(),

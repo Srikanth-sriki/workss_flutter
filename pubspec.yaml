@@ -110,6 +110,7 @@ flutter:
   # To add assets to your application, add an assets section, like this:
   assets:
     - assets/images/login/hiring.png
+    - assets/images/home/negotiable.png
     - assets/images/login/verify_pending.png
     - assets/images/login/verify_failed.png
     - assets/images/login/verify_success.png

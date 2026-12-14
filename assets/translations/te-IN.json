@@ -407,5 +407,15 @@
   "Try again": "మళ్లీ ప్రయత్నించండి",
   "Your identity is verified successfully!": "మీ గుర్తింపు విజయవంతంగా ధృవీకరించబడింది!",
   "Negotiable?": "బేరమాడవచ్చా?",
-  "Price is flexible, let's discuss your budget.": "ధర సరళంగా ఉంది, మీ బడ్జెట్ గురించి మాట్లాడుకుందాం."
+  "Price is flexible, let's discuss your budget.": "ధర సరళంగా ఉంది, మీ బడ్జెట్ గురించి మాట్లాడుకుందాం.",
+  "Qualification": "విద్యార్హత",
+  "Select your qualification": "మీ విద్యార్హతను ఎంచుకోండి",
+  "No Education": "చదువు లేదు",
+  "Primary": "ప్రాథమిక",
+  "High School": "ఉన్నత పాఠశాల",
+  "PUC": "పీయూసీ",
+  "Diploma": "డిప్లొమా",
+  "Graduate (UG)": "డిగ్రీ (UG)",
+  "Post Graduate (PG)": "పోస్ట్ గ్రాడ్యుయేట్ (PG)",
+  "Negotiable": "బేరమాడవచ్చు"
 }

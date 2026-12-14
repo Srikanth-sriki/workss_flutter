@@ -424,6 +424,7 @@ class _ViewInsightsScreenState extends State<ViewInsightsScreen> {
                 gender: professionalData.user!.gender!,
                 price: professionalData.user!.charges!,
                 paymentType: professionalData.user!.chargeType!,
+                isNegotiable: professionalData.user!.negotiable,
                 experience: professionalData.user!.experiencedYears!,
                 experienceImage: 'assets/images/home/work_select.png',
                 genderImage: 'assets/images/home/gender.png',

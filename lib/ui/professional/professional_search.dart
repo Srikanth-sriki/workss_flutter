@@ -308,6 +308,7 @@ class _ProfessionalSearchListState extends State<ProfessionalSearchList> {
                 gender: professionalData.gender!,
                 price: professionalData.charges!,
                 paymentType: professionalData.chargeType!,
+                isNegotiable: professionalData.negotiable,
                 contacted: professionalData.isContacted != null,
                 smartControlEnable: isSmartControlEnabled(
                   professionalData.smartCallControl,

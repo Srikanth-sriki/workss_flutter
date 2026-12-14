@@ -71,6 +71,7 @@ class ProfileDao {
         required dynamic chargeTypeId,
         required dynamic profCategoryId,
         required dynamic localityId,
+        bool negotiable = false,
       }) async {
     var url = '${Config.url}/user/profile/update';
 
@@ -95,6 +96,7 @@ class ProfileDao {
       "city_id":cityId,
       "prof_category_id":profCategoryId,
       "charge_type_id":chargeTypeId,
+      "negotiable": negotiable,
       // "locality_id":localityId
     };
     final response = await http.post(

@@ -1,3 +1,4 @@
+import '../../global_helper/negotiable_tag.dart';
 import 'dart:async';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/gestures.dart';
@@ -787,6 +788,10 @@ class _FriendsDetailsScreenState extends State<FriendsDetailsScreen> {
                                         crossAxisAlignment:
                                         CrossAxisAlignment.center,
                                         children: [
+                                          if (friendView.negotiable) ...[
+                                            const NegotiableTag(),
+                                            SizedBox(height: SizeConfig.blockHeight * 0.8),
+                                          ],
                                           Text(
                                             formatPrice(friendView.charges),
                                             style: TextStyle(

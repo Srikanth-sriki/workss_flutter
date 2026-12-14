@@ -445,5 +445,15 @@
   "Try again": "पुनः प्रयास करें",
   "Your identity is verified successfully!": "आपकी पहचान सफलतापूर्वक सत्यापित हो गई है!",
   "Negotiable?": "मोलभाव योग्य?",
-  "Price is flexible, let's discuss your budget.": "कीमत लचीली है, आइए आपके बजट पर चर्चा करें।"
+  "Price is flexible, let's discuss your budget.": "कीमत लचीली है, आइए आपके बजट पर चर्चा करें।",
+  "Qualification": "योग्यता",
+  "Select your qualification": "अपनी योग्यता चुनें",
+  "No Education": "कोई शिक्षा नहीं",
+  "Primary": "प्राथमिक",
+  "High School": "हाई स्कूल",
+  "PUC": "पीयूसी",
+  "Diploma": "डिप्लोमा",
+  "Graduate (UG)": "स्नातक (UG)",
+  "Post Graduate (PG)": "स्नातकोत्तर (PG)",
+  "Negotiable": "मोलभाव योग्य"
 }

@@ -446,5 +446,15 @@
   "Try again": "மீண்டும் முயற்சிக்கவும்",
   "Your identity is verified successfully!": "உங்கள் அடையாளம் வெற்றிகரமாகச் சரிபார்க்கப்பட்டது!",
   "Negotiable?": "பேரம் பேசலாமா?",
-  "Price is flexible, let's discuss your budget.": "விலை நெகிழ்வானது, உங்கள் பட்ஜெட்டைப் பற்றி பேசலாம்."
+  "Price is flexible, let's discuss your budget.": "விலை நெகிழ்வானது, உங்கள் பட்ஜெட்டைப் பற்றி பேசலாம்.",
+  "Qualification": "கல்வித் தகுதி",
+  "Select your qualification": "உங்கள் கல்வித் தகுதியைத் தேர்ந்தெடுக்கவும்",
+  "No Education": "கல்வி இல்லை",
+  "Primary": "தொடக்கக் கல்வி",
+  "High School": "உயர்நிலைப் பள்ளி",
+  "PUC": "பியூசி",
+  "Diploma": "டிப்ளமோ",
+  "Graduate (UG)": "பட்டப்படிப்பு (UG)",
+  "Post Graduate (PG)": "முதுகலை (PG)",
+  "Negotiable": "பேரம் பேசலாம்"
 }

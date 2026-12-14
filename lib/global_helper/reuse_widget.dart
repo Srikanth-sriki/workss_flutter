@@ -1,3 +1,4 @@
+import 'negotiable_tag.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -802,6 +803,7 @@ Widget buildProfessionalCard(
     required BuildContext context,
     required String itemID,
     required bool smartControlEnable,
+    bool isNegotiable = false,
     required VoidCallback messageOnTap}) {
   final heroTag = 'pro_${itemID}';
   //final String _heroTag =  'proHero_${image}_${name.hashCode}_${location.hashCode}';
@@ -966,6 +968,10 @@ Widget buildProfessionalCard(
                       mainAxisAlignment: MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
+                        if (isNegotiable) ...[
+                          const NegotiableTag(),
+                          SizedBox(height: SizeConfig.blockHeight * 0.8),
+                        ],
                         Text(
                           formatPrice(price),
                           style: TextStyle(

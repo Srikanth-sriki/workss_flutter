@@ -184,6 +184,7 @@ class _BookMarkListScreenState extends State<BookMarkListScreen> {
                                       gender: professionalData.gender!,
                                       price: professionalData.charges!,
                                       paymentType: professionalData.chargeType!,
+                                      isNegotiable: professionalData.negotiable,
                                       contacted:
                                           professionalData.isContacted != null,
                                       saved: true,

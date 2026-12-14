@@ -168,6 +168,7 @@ class User {
   // List<String>? workImages;
   String? charges;
   String? chargeType;
+  bool negotiable;
   // String? userLatitude;
   // String? userLongitude;
   // dynamic defaultLanguage;
@@ -202,6 +203,7 @@ class User {
     // this.workImages,
     this.charges,
     this.chargeType,
+    this.negotiable = false,
     // this.userLatitude,
     // this.userLongitude,
     // this.defaultLanguage,
@@ -232,6 +234,7 @@ class User {
     gender: json.containsKey('gender') ? json["gender"]??"" : "",
     charges: json.containsKey('charges') ? json["charges"]??"" : "",
     chargeType: json.containsKey('charge_type') ? json["charge_type"]??"" : "",
+    negotiable: json["negotiable"] == true,
     isVerified: json.containsKey('is_verified') ? json["is_verified"]??false : false,
     isSaved: json["isSaved"] != null
         ? IsContacted.fromJson(json["isSaved"])
@@ -263,6 +266,7 @@ class User {
     "gender": gender,
     "charges": charges,
     "charge_type": chargeType,
+    "negotiable": negotiable,
     "is_verified": isVerified,
     "mobile":mobile,
     "isSaved":isSaved,

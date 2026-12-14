@@ -28,6 +28,7 @@ class ProfileFetch {
   List<String>? workImages;
   String ?charges;
   String ?chargeType;
+  bool negotiable;
   DateTime ?createdAt;
   DateTime ?updatedAt;
   String?kycStatus;
@@ -59,6 +60,7 @@ class ProfileFetch {
      this.workImages,
      this.charges,
      this.chargeType,
+     this.negotiable = false,
      this.createdAt,
      this.updatedAt,
     this.isVerified,
@@ -93,6 +95,7 @@ class ProfileFetch {
     workImages: json.containsKey("work_images")?json["work_images"] == null?null:List<String>.from(json["work_images"].map((x) => x)):null,
     charges: json.containsKey("charges")?json["charges"]??null:null,
     chargeType: json.containsKey("charge_type")?json["charge_type"]??null:null,
+    negotiable: json["negotiable"] == true,
     createdAt: json.containsKey("createdAt")?DateTime.parse(json["createdAt"])??null:null,
     updatedAt: json.containsKey("updatedAt")?DateTime.parse(json["updatedAt"])??null:null,
     kycStatus: json.containsKey("kyc_status")?json["kyc_status"]??null:null,
@@ -128,6 +131,7 @@ class ProfileFetch {
     "work_images": List<String>.from(workImages!.map((x) => x)),
     "charges": charges,
     "charge_type": chargeType,
+    "negotiable": negotiable,
     "createdAt": createdAt?.toIso8601String(),
     "updatedAt": updatedAt?.toIso8601String(),
     "is_verified":isVerified,

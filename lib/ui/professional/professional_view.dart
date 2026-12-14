@@ -1,3 +1,4 @@
+import '../../global_helper/negotiable_tag.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -562,6 +563,10 @@ class _ProfessionalViewScreenState extends State<ProfessionalViewScreen> {
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   children: [
+                                    if (professional.negotiable) ...[
+                                      const NegotiableTag(),
+                                      SizedBox(height: SizeConfig.blockHeight * 0.8),
+                                    ],
                                     Text(
                                       formatPrice(professional.charges!),
                                       style: TextStyle(
@@ -678,6 +683,8 @@ class _ProfessionalViewScreenState extends State<ProfessionalViewScreen> {
                                           price: professionalData.charges!,
                                           paymentType:
                                               professionalData.chargeType!,
+                                          isNegotiable:
+                                              professionalData.negotiable,
                                           contacted:
                                               professionalData.isContacted !=
                                                   null,

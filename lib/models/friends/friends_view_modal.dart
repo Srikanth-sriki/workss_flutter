@@ -75,6 +75,7 @@ class User {
   List<String> workImages;
   String charges;
   String chargeType;
+  bool negotiable;
   bool isVerified;
   IsFriend? isFriend;
   IsContacted?isSaved;
@@ -99,6 +100,7 @@ class User {
     required this.workImages,
     required this.charges,
     required this.chargeType,
+    this.negotiable = false,
     required this.isVerified,
     this.isFriend,
     this.isSaved,
@@ -126,6 +128,7 @@ class User {
     workImages: List<String>.from(json["work_images"].map((x) => x)),
     charges: json["charges"]??"",
     chargeType: json["charge_type"]??"",
+    negotiable: json["negotiable"] == true,
     isVerified: json["is_verified"],
     isFriend: json["isFriend"] != null
         ? IsFriend.fromJson(json["isFriend"]):null,
@@ -158,6 +161,7 @@ class User {
     "work_images": List<dynamic>.from(workImages.map((x) => x)),
     "charges": charges,
     "charge_type": chargeType,
+    "negotiable": negotiable,
     "is_verified": isVerified,
     "isFriend": isFriend?.toJson(),
     "isSaved":isSaved,

@@ -418,6 +418,15 @@
   "We couldn't verify your identity.": "We couldn't verify your identity.",
   "Please check your details and try again.": "Please check your details and try again.",
   "Try again": "Try again",
-  "Your identity is verified successfully!": "Your identity is verified successfully!"
-
+  "Your identity is verified successfully!": "Your identity is verified successfully!",
+  "Qualification": "Qualification",
+  "Select your qualification": "Select your qualification",
+  "No Education": "No Education",
+  "Primary": "Primary",
+  "High School": "High School",
+  "PUC": "PUC",
+  "Diploma": "Diploma",
+  "Graduate (UG)": "Graduate (UG)",
+  "Post Graduate (PG)": "Post Graduate (PG)",
+  "Negotiable": "Negotiable"
 }

@@ -877,6 +877,7 @@ class _ProfessionalsScreenState extends State<ProfessionalsScreen>
             gender: professionalData.gender!,
             price: professionalData.charges!,
             paymentType: professionalData.chargeType!,
+                isNegotiable: professionalData.negotiable,
             smartControlEnable: isSmartControlEnabled(
               professionalData.smartCallControl,
               professionalData.smartCallSchedule,

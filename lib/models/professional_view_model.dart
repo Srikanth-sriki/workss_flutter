@@ -48,6 +48,7 @@ class Professional {
   List<String>? workImages;
   String? charges;
   String? chargeType;
+  bool negotiable;
   String? userLatitude;
   String? userLongitude;
   bool? isVerified;
@@ -80,6 +81,7 @@ class Professional {
     this.workImages,
     this.charges,
     this.chargeType,
+    this.negotiable = false,
     this.userLatitude,
     this.userLongitude,
     this.isVerified,
@@ -116,6 +118,7 @@ class Professional {
         : [],
     charges: json["charges"]??"",
     chargeType: json["charge_type"]??"",
+    negotiable: json["negotiable"] == true,
     userLatitude: json["userLatitude"]??"",
     userLongitude: json["userLongitude"]??"",
     isVerified: json["is_verified"],
@@ -159,6 +162,7 @@ class Professional {
     "work_images": List<dynamic>.from(workImages!.map((x) => x)),
     "charges": charges,
     "charge_type": chargeType,
+    "negotiable": negotiable,
     "userLatitude": userLatitude,
     "userLongitude": userLongitude,
     "is_verified": isVerified,

@@ -1,3 +1,4 @@
+import '../../global_helper/negotiable_checkbox.dart';
 import 'dart:io';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -53,6 +54,7 @@ class _EditProfileRegisterFormState extends State<EditProfileRegisterForm> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController experienceController = TextEditingController();
   final TextEditingController chargesController = TextEditingController();
+  bool isNegotiable = false;
   final TextEditingController bioController = TextEditingController();
   final TextEditingController pinCodeController = TextEditingController();
   final TextEditingController ageController = TextEditingController();
@@ -184,6 +186,7 @@ class _EditProfileRegisterFormState extends State<EditProfileRegisterForm> {
       _selectedChargeId= widget.profileFetch.userType == 'professional'
           ?widget.profileFetch.chargeId:'';
 
+      isNegotiable = widget.profileFetch.negotiable;
       print(selectedCharge);
       print(widget.profileFetch.chargeType!);
     }
@@ -264,6 +267,9 @@ class _EditProfileRegisterFormState extends State<EditProfileRegisterForm> {
         userLongitude: longitude ?? '0.0',
         userLatitude: longitude ?? '0.0',
           chargeTypeId: _selectedChargeId,
+          negotiable: widget.profileFetch.userType == 'professional'
+              ? isNegotiable
+              : false,
           profCategoryId:_selectedProfessionId ,
           localityId: null,
           cityId: _selectedWorkCityId
@@ -857,6 +863,11 @@ class _EditProfileRegisterFormState extends State<EditProfileRegisterForm> {
                                 ],
                               ),
                             ),
+                          ),
+                          SizedBox(height: SizeConfig.blockHeight * 0.5),
+                          NegotiableCheckbox(
+                            value: isNegotiable,
+                            onChanged: (v) => setState(() => isNegotiable = v),
                           ),
                         ],
                         if (widget.profileFetch.userType == 'professional') ...[

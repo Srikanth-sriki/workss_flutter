@@ -1,3 +1,4 @@
+import '../../global_helper/negotiable_checkbox.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'package:dropdown_button2/dropdown_button2.dart';
@@ -106,6 +107,19 @@ class _RegisterFormState extends State<RegisterForm> {
   bool experienceSelected = false;
   bool chargesSelected = false;
   bool isNegotiable = false;
+  String? _selectedQualification;
+  bool qualificationSelected = false;
+
+  // Order matters (lowest -> highest). Labels are translated at build time.
+  static const List<MapEntry<String, String>> _qualificationOptions = [
+    MapEntry('no_education', 'No Education'),
+    MapEntry('primary', 'Primary'),
+    MapEntry('high_school', 'High School'),
+    MapEntry('puc', 'PUC'),
+    MapEntry('diploma', 'Diploma'),
+    MapEntry('ug', 'Graduate (UG)'),
+    MapEntry('pg', 'Post Graduate (PG)'),
+  ];
   bool ageSelected = false;
   bool languageSelected = false;
   bool bioSelected = false;
@@ -188,6 +202,7 @@ class _RegisterFormState extends State<RegisterForm> {
           userLatitude: longitude ?? '0.0',
           chargeTypeId: _selectedChargeId,
           negotiable: widget.userType == 'jobs' ? isNegotiable : false,
+          qualification: widget.userType == 'jobs' ? _selectedQualification : null,
           profCategoryId:_selectedProfessionId ,
           localityId: null,
           cityId: _selectedWorkCityId
@@ -725,6 +740,29 @@ class _RegisterFormState extends State<RegisterForm> {
                           SizedBox(height: SizeConfig.blockHeight),
                         ],
                         if (widget.userType == 'jobs') ...[
+                          buildDropdownTwo(
+                            label: 'Qualification'.tr(),
+                            hintText: 'Select your qualification'.tr(),
+                            sortItems: false,
+                            items: [
+                              for (final q in _qualificationOptions)
+                                DropdownItemValue(id: q.key, label: q.value.tr()),
+                            ],
+                            onChanged: (value) => setState(() {
+                              _selectedQualification = value.id;
+                              qualificationSelected = true;
+                            }),
+                            validator: (value) => null,
+                            color: qualificationSelected
+                                ? COLORS.neutralDarkOne
+                                : COLORS.neutralDark,
+                            fontWeight: qualificationSelected
+                                ? FontWeight.w400
+                                : FontWeight.w500,
+                          ),
+                          SizedBox(height: SizeConfig.blockHeight),
+                        ],
+                        if (widget.userType == 'jobs') ...[
                           registerText(
                               text: 'charges_daily_wages'.tr(),
                               color: chargesSelected
@@ -854,59 +892,9 @@ class _RegisterFormState extends State<RegisterForm> {
                             ),
                           ),
                           SizedBox(height: SizeConfig.blockHeight * 0.5),
-                          InkWell(
-                            onTap: () =>
-                                setState(() => isNegotiable = !isNegotiable),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                SizedBox(
-                                  width: SizeConfig.blockWidth * 6,
-                                  height: SizeConfig.blockWidth * 6,
-                                  child: Checkbox(
-                                    side: BorderSide(
-                                        color: COLORS.neutralDarkOne,
-                                        width: SizeConfig.blockWidth * 0.3),
-                                    checkColor: COLORS.white,
-                                    activeColor: COLORS.primary,
-                                    materialTapTargetSize:
-                                        MaterialTapTargetSize.shrinkWrap,
-                                    visualDensity: VisualDensity.compact,
-                                    value: isNegotiable,
-                                    onChanged: (v) => setState(
-                                        () => isNegotiable = v ?? false),
-                                  ),
-                                ),
-                                SizedBox(width: SizeConfig.blockWidth * 2),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        'Negotiable?'.tr(),
-                                        style: TextStyle(
-                                          color: COLORS.neutralDark,
-                                          fontSize: SizeConfig.blockWidth * 4,
-                                          fontWeight: FontWeight.w400,
-                                          fontFamily: "Poppins",
-                                        ),
-                                      ),
-                                      Text(
-                                        "Price is flexible, let's discuss your budget."
-                                            .tr(),
-                                        style: TextStyle(
-                                          color: COLORS.neutralDarkOne,
-                                          fontSize: SizeConfig.blockWidth * 3.25,
-                                          fontWeight: FontWeight.w400,
-                                          fontFamily: "Poppins",
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
+                          NegotiableCheckbox(
+                            value: isNegotiable,
+                            onChanged: (v) => setState(() => isNegotiable = v),
                           ),
                         ],
                         if (widget.userType == 'jobs') ...[

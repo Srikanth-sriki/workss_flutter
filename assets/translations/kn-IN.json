@@ -448,5 +448,15 @@
   "Try again": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
   "Your identity is verified successfully!": "ನಿಮ್ಮ ಗುರುತನ್ನು ಯಶಸ್ವಿಯಾಗಿ ಪರಿಶೀಲಿಸಲಾಗಿದೆ!",
   "Negotiable?": "ಚೌಕಾಸಿ ಮಾಡಬಹುದೇ?",
-  "Price is flexible, let's discuss your budget.": "ಬೆಲೆ ಹೊಂದಿಕೊಳ್ಳುವಂತಿದೆ, ನಿಮ್ಮ ಬಜೆಟ್ ಬಗ್ಗೆ ಮಾತನಾಡೋಣ."
+  "Price is flexible, let's discuss your budget.": "ಬೆಲೆ ಹೊಂದಿಕೊಳ್ಳುವಂತಿದೆ, ನಿಮ್ಮ ಬಜೆಟ್ ಬಗ್ಗೆ ಮಾತನಾಡೋಣ.",
+  "Qualification": "ವಿದ್ಯಾರ್ಹತೆ",
+  "Select your qualification": "ನಿಮ್ಮ ವಿದ್ಯಾರ್ಹತೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+  "No Education": "ಶಿಕ್ಷಣ ಇಲ್ಲ",
+  "Primary": "ಪ್ರಾಥಮಿಕ",
+  "High School": "ಪ್ರೌಢಶಾಲೆ",
+  "PUC": "ಪಿಯುಸಿ",
+  "Diploma": "ಡಿಪ್ಲೊಮಾ",
+  "Graduate (UG)": "ಪದವಿ (UG)",
+  "Post Graduate (PG)": "ಸ್ನಾತಕೋತ್ತರ ಪದವಿ (PG)",
+  "Negotiable": "ಚೌಕಾಸಿ ಮಾಡಬಹುದು"
 }
